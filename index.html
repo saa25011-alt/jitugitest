@@ -1,95 +1,708 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>西条市特産品紹介 - 石鎚黒茶</title>
+    <title>石鎚黒茶 - 二段階発酵が紡ぐ幻の愛媛伝統茶</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Serif JP & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght=300;400;500;700&family=Noto+Serif+JP:wght=400;600;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans JP', 'sans-serif'],
+                        serif: ['Noto Serif JP', 'serif'],
+                    },
+                    colors: {
+                        traditional: {
+                            bg: '#F9F6F0',      // 生成り
+                            primary: '#1F3F24', // 深い茶畑の緑
+                            accent: '#B8860B',  // 琥珀・ダークゴールド（実物のお茶の色に調和）
+                            dark: '#141E15',    // 漆黒に近い墨色
+                            text: '#2C2A29',    // 焦茶
+                        },
+                        modern: {
+                            bg: '#F4FBF7',      // クリーンな薄緑
+                            primary: '#2E7D32', // フレッシュなグリーン
+                            accent: '#81C784',  // ミントグリーン
+                            dark: '#1B5E20',    // 深みのあるグリーン
+                            text: '#212121',    // チャコール
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        /* 高級感のあるモダン和風スタイル */
-        :root {
-            --primary-color: #2c4c38; /* 深みのあるお茶の緑 */
-            --accent-color: #c99a49;  /* 上品な金・琥珀色 */
-            --text-color: #2b2b2b;
-            --bg-color: #f9f6f0;      /* 和紙のような温かみのある白 */
+        /* トランジションのスムーズ化 */
+        .theme-transition {
+            transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, opacity 0.6s ease;
+        }
+        /* 伝統モード用フォント・スタイル */
+        .theme-traditional .font-dynamic-title {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 900;
+        }
+        /* モダンモード用フォント・スタイル */
+        .theme-modern .font-dynamic-title {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="theme-traditional bg-traditional-bg text-traditional-text font-sans theme-transition overflow-x-hidden" id="bodyNode">
+
+    <!-- ナビゲーションバー -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-100 theme-transition">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- ロゴマーク (和風＆モダン両対応な円形モチーフ) -->
+                <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 border-current font-serif text-lg font-bold" id="logoIcon">
+                    黒
+                </div>
+                <div>
+                    <span class="block text-xs tracking-widest text-gray-500 font-sans" id="navSubtitle">四国霊場・石鎚山のふもとより</span>
+                    <span class="text-xl font-bold tracking-wider font-serif" id="navTitle">石鎚黒茶</span>
+                </div>
+            </div>
+            
+            <!-- トーン切替スイッチ（LPの中心機能） -->
+            <div class="flex items-center space-x-2 bg-gray-100 p-1.5 rounded-full shadow-inner border border-gray-200">
+                <button id="btnTrad" onclick="setTheme('traditional')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 bg-white text-traditional-primary shadow-sm">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+                    <span>ストーリー重視</span>
+                </button>
+                <button id="btnModern" onclick="setTheme('modern')" class="px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 text-gray-500 hover:text-gray-900">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <span>トレンド重視</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. ファーストビュー (ヒーローセクション) -->
+    <header class="relative min-h-screen flex items-center justify-center pt-28 pb-16 overflow-hidden theme-transition" id="heroSec">
+        <!-- 背景ビジュアル（抽象的な黄金グラデーションと霧を表現） -->
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-amber-50/40 via-emerald-50/20 to-white"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-amber-200/30 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 -left-20 w-80 h-80 bg-emerald-100/40 rounded-full blur-3xl"></div>
+
+        <!-- ヒーローコンテンツ -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center flex flex-col items-center">
+            <!-- モードタグ -->
+            <span class="px-4 py-1 text-xs uppercase tracking-widest rounded-full border mb-8 border-current theme-transition inline-block font-sans" id="heroBadge">
+                伝統と歩む
+            </span>
+            
+            <!-- メインキャッチコピー（動的に書き換え） -->
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-dynamic-title leading-tight md:leading-snug max-w-4xl text-gray-900 transition-all duration-500 tracking-wide" id="heroTitle">
+                <!-- ここに動的にテキストが挿入されます -->
+            </h1>
+
+            <!-- サブコピー（動的に書き換え） -->
+            <p class="mt-8 text-base sm:text-lg md:text-xl text-gray-600 max-w-2xl leading-relaxed font-sans transition-all duration-500" id="heroDesc">
+                <!-- ここに動的にテキストが挿入されます -->
+            </p>
+
+            <!-- アクションボタン -->
+            <div class="mt-12 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#coniergeSec" class="px-8 py-4 rounded-full text-white font-semibold shadow-lg transition-transform hover:-translate-y-1 inline-flex items-center justify-center space-x-2" id="heroBtnPrimary">
+                    <span>AIお茶コンシェルジュと話す</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </a>
+                <a href="#fermentSec" class="px-8 py-4 rounded-full bg-white text-gray-800 border border-gray-300 font-semibold shadow-sm transition-all hover:bg-gray-50 inline-flex items-center justify-center space-x-2">
+                    <span>二段階発酵の秘密</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+            </div>
+
+            <!-- 石鎚黒茶の実物画像を取り入れたヒーロービジュアル -->
+            <div class="mt-12 relative w-full max-w-3xl aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl border-4 border-white transition-transform duration-700 hover:scale-[1.02] group">
+                <img src="image_c235e1.jpg" 
+                     alt="石鎚黒茶 パッケージとお茶" 
+                     class="w-full h-full object-cover"
+                     onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-tr from-amber-800 to-emerald-900 flex items-center justify-center text-white text-lg font-serif\'>石鎚黒茶の極上の一杯</div>';">
+                <!-- 伝統的な和風オーバレイ＆グラデーション -->
+                <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20 opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+                <div class="absolute bottom-6 left-6 text-left text-white z-10">
+                    <p class="text-xs uppercase tracking-widest text-amber-300 font-bold mb-1 font-sans">Saijo, Ehime</p>
+                    <h3 class="text-lg md:text-xl font-serif tracking-wider font-bold">石鎚黒茶が生み出す、深みある琥珀色の水色と佇まい</h3>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. イントロダクション -->
+    <section class="py-24 bg-white theme-transition" id="introSec">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-dynamic-title text-gray-900 mb-6" id="introTitle">
+                <!-- 動的に書き換え -->
+            </h2>
+            <div class="w-16 h-1 bg-current mx-auto mb-10 transition-colors duration-500 text-amber-500" id="introDivider"></div>
+            <p class="text-lg text-gray-700 leading-loose max-w-3xl mx-auto font-sans text-left md:text-center" id="introText">
+                <!-- 動的に書き換え -->
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. こだわりと特徴（二段階発酵・味わい） -->
+    <section class="py-24 bg-gray-50 theme-transition" id="fermentSec">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800" id="fermentTag">PROCESS</span>
+                <h2 class="text-3xl md:text-4xl font-dynamic-title text-gray-900 mt-4 mb-6" id="fermentTitle">
+                    <!-- 動的に書き換え -->
+                </h2>
+                <p class="text-gray-600 font-sans" id="fermentDesc">
+                    <!-- 動的に書き換え -->
+                </p>
+            </div>
+
+            <!-- インタラクティブ発酵プロセス（ステップ図解） -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 relative">
+                <!-- 背景に引くプロセスライン（デスクトップ用） -->
+                <div class="hidden lg:block absolute top-1/2 left-[15%] right-[15%] h-0.5 bg-gray-200 -z-0"></div>
+
+                <!-- ステップ1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative z-10 transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-6 bg-amber-500 text-white" id="step1Icon">1</div>
+                    <h3 class="text-xl font-bold mb-3 font-dynamic-title text-gray-900" id="step1Title">カビによる好気性発酵</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed font-sans" id="step1Desc">
+                        摘み取って蒸した茶葉に、厳選された麹菌（こうじきん）をふわりとまとわせます。空気に触れさせながら、じっくりと第1段階の風味の土台を作ります。
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <svg class="w-16 h-16 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707"></path></svg>
+                    </div>
+                </div>
+
+                <!-- ステップ2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative z-10 transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-6 bg-emerald-600 text-white" id="step2Icon">2</div>
+                    <h3 class="text-xl font-bold mb-3 font-dynamic-title text-gray-900" id="step2Title">乳酸菌による嫌気性発酵</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed font-sans" id="step2Desc">
+                        木桶に茶葉を敷き詰め、圧力をかけて空気を追い出して密閉します。乳酸菌の働きにより、心地よくすっきりとした酸味がじっくりと醸し出されます。
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <svg class="w-16 h-16 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- ステップ3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 relative z-10 transition-all hover:shadow-md hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg mb-6 bg-amber-600 text-white" id="step3Icon">3</div>
+                    <h3 class="text-xl font-bold mb-3 font-dynamic-title text-gray-900" id="step3Title">天日干しと完成</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed font-sans" id="step3Desc">
+                        十分に発酵が進んだ茶葉を取り出し、愛媛の澄み切った太陽のもとで天日干しにします。余分な水分が抜け、上品な酸味と美しい黄金色が凝縮されます。
+                    </p>
+                    <div class="mt-6 flex justify-center">
+                        <svg class="w-16 h-16 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 5a7 7 0 100 14 7 7 0 000-14z"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 復活のストーリー -->
+    <section class="py-24 bg-white theme-transition overflow-hidden" id="storySec">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <!-- ストーリーのビジュアル部分 -->
+                <div class="relative">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-gray-100 rounded-3xl -z-10"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-amber-50 rounded-full -z-10"></div>
+                    
+                    <!-- 伝統と復活を想起させるイラスト風SVGアート -->
+                    <div class="w-full h-96 rounded-3xl shadow-xl border border-gray-100 bg-gradient-to-tr from-amber-50 to-emerald-50 p-8 flex flex-col justify-between">
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs uppercase tracking-widest text-amber-800 bg-amber-100 px-3 py-1 rounded-full font-bold">HISTORY & FUTURE</span>
+                            <span class="text-4xl text-emerald-800">🏫</span>
+                        </div>
+                        <div class="my-auto text-center px-4">
+                            <!-- 石鎚山の抽象的な連峰 -->
+                            <svg viewBox="0 0 200 100" class="w-full h-32 mx-auto text-emerald-800/20 fill-current">
+                                <polygon points="50,100 100,20 150,100" />
+                                <polygon points="10,100 60,40 110,100" opacity="0.7"/>
+                                <polygon points="90,100 140,50 190,100" opacity="0.5"/>
+                            </svg>
+                            <p class="text-xs text-gray-500 mt-4 font-serif">愛媛県立西条農業高等学校 × 伝統保存会</p>
+                            <p class="text-[10px] text-gray-400 font-sans mt-1">高校生の手によって未来へとつなぐ技術と誇り</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-serif italic text-gray-500">西条に息づく世代を超えた絆</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ストーリーのテキスト部分（動的に書き換え - 西条農業高校の要素入り） -->
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-amber-600" id="storySubtitle">THE RESURRECTION & SCHOOL</span>
+                    <h2 class="text-3xl md:text-4xl font-dynamic-title text-gray-900 mt-2 mb-6" id="storyTitle">
+                        <!-- 動的に書き換え -->
+                    </h2>
+                    <div class="prose prose-amber text-gray-700 leading-relaxed font-sans space-y-6" id="storyContent">
+                        <!-- 動的に書き換え -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. AIお茶コンシェルジュ（Gemini 2.5 Flash搭載の対話体験） -->
+    <section class="py-24 bg-gradient-to-b from-gray-50 to-white theme-transition" id="coniergeSec">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold tracking-widest text-emerald-600 bg-emerald-100 px-3 py-1 rounded-full">AI CHAT</span>
+                <h2 class="text-3xl font-dynamic-title text-gray-900 mt-4 mb-3">AI石鎚黒茶コンシェルジュ</h2>
+                <p class="text-sm text-gray-600 font-sans max-w-xl mx-auto">
+                    お好みの味、今日の体調、合わせたいお菓子などを教えてください。AIコンシェルジュが、あなたにぴったりの石鎚黒茶の淹れ方や楽しみ方をカスタマイズ提案します。
+                </p>
+            </div>
+
+            <!-- チャットボックス -->
+            <div class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden flex flex-col h-[500px]">
+                <!-- チャットヘッダー -->
+                <div class="bg-gradient-to-r from-emerald-800 to-emerald-950 p-4 text-white flex items-center justify-between" id="chatHeader">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">
+                            🍵
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm tracking-wider">お茶処・西条のコンシェルジュ</h3>
+                            <span class="text-xs text-emerald-200 flex items-center space-x-1">
+                                <span class="w-2 h-2 bg-emerald-400 rounded-full animate-ping inline-block"></span>
+                                <span>オンラインでお手伝い中</span>
+                            </span>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/10 px-2 py-1 rounded text-emerald-100">Gemini 2.5 AI</span>
+                </div>
+
+                <!-- メッセージ表示エリア -->
+                <div class="flex-1 p-6 overflow-y-auto space-y-4 bg-gray-50/50" id="chatMessages">
+                    <!-- 初期メッセージ -->
+                    <div class="flex items-start space-x-3">
+                        <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center text-xs flex-shrink-0">茶</div>
+                        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] text-sm text-gray-800 leading-relaxed font-sans">
+                            こんにちは！石鎚黒茶AIコンシェルジュへようこそ。
+                            西条農業高校の皆さんの熱心な活動（お茶づくりや、お茶を使ったクッキーなどの開発）についても、ぜひ聞いてくださいね。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 質問候補のクイックサジェスト -->
+                <div class="p-3 bg-white border-t border-gray-100 flex flex-wrap gap-2" id="chatSuggests">
+                    <button onclick="sendSuggest('西条農業高校では石鎚黒茶についてどんな取り組みをしているの？')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full transition-colors font-sans">
+                        🏫 西条農業高校の活動
+                    </button>
+                    <button onclick="sendSuggest('初めて飲むので、特徴や美味しい淹れ方を教えて！')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full transition-colors font-sans">
+                        💡 初めての淹れ方
+                    </button>
+                    <button onclick="sendSuggest('どんな料理やお菓子とペアリングすると美味しい？')" class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-1.5 rounded-full transition-colors font-sans">
+                        🍰 おすすめのペアリング
+                    </button>
+                </div>
+
+                <!-- チャット入力欄 -->
+                <div class="p-4 bg-white border-t border-gray-100 flex items-center space-x-2">
+                    <input type="text" id="chatInput" placeholder="メッセージを入力してください..." class="flex-1 border border-gray-200 rounded-full px-5 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800 transition-all font-sans" onkeypress="handleKeyPress(event)">
+                    <button onclick="sendMessage()" class="bg-emerald-800 hover:bg-emerald-950 text-white rounded-full p-3 transition-colors flex-shrink-0 flex items-center justify-center" id="btnSend">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <!-- エラーメッセージ用 -->
+            <div id="chatError" class="hidden mt-3 text-center text-xs text-red-500 font-sans"></div>
+        </div>
+    </section>
+
+    <!-- 6. コンバージョン・販売案内 -->
+    <section class="py-24 bg-emerald-950 text-white relative overflow-hidden" id="buySec">
+        <!-- 背景のデコレーション -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(197,160,89,0.15),transparent_40%)]"></div>
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span class="text-xs uppercase tracking-widest font-semibold border border-amber-400 text-amber-300 px-3 py-1 rounded-full mb-6 inline-block font-sans">ONLINE SHOP</span>
+            <h2 class="text-3xl md:text-5xl font-dynamic-title mb-6" id="buyTitle">
+                <!-- 動的に書き換え -->
+            </h2>
+            <p class="text-base md:text-lg text-emerald-200 max-w-2xl mx-auto mb-12 font-sans leading-relaxed" id="buyDesc">
+                <!-- 動的に書き換え -->
+            </p>
+
+            <!-- 疑似カート/商品詳細カード -->
+            <div class="bg-white text-gray-900 rounded-3xl p-8 max-w-2xl mx-auto shadow-2xl border border-white/10 text-left grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <!-- 実物の茶葉とパッケージの画像エリア -->
+                <div class="w-full aspect-square bg-amber-50 rounded-2xl overflow-hidden border border-amber-100 relative group">
+                    <img src="image_c235e1.jpg" 
+                         alt="石鎚黒茶 パッケージ" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-traditional-primary text-white flex items-center justify-center text-lg font-serif\'>特製石鎚黒茶</div>';">
+                </div>
+
+                <!-- 商品購入詳細 -->
+                <div>
+                    <div class="flex items-center space-x-2 mb-2">
+                        <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded font-bold font-sans">手仕事仕込み</span>
+                        <span class="text-xs bg-green-100 text-green-800 px-2.5 py-0.5 rounded font-bold font-sans">100%西条産</span>
+                    </div>
+                    <h3 class="text-2xl font-bold font-dynamic-title mb-2">愛媛県西条市産 石鎚黒茶</h3>
+                    <p class="text-sm text-gray-500 font-sans mb-4">内容量：40g（スタンドパック） / 伝統の二段階発酵・完全手作り製法</p>
+                    <div class="flex items-baseline space-x-2 mb-6">
+                        <span class="text-3xl font-bold font-serif text-amber-600">¥2,480</span>
+                        <span class="text-xs text-gray-400 font-sans">（税込・送料別）</span>
+                    </div>
+                    
+                    <!-- 数量選択とボタン -->
+                    <div class="flex space-x-2">
+                        <select class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-amber-500 font-sans">
+                            <option>1個</option>
+                            <option>2個</option>
+                            <option>3個</option>
+                        </select>
+                        <button onclick="simulatePurchase()" class="flex-1 bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 px-4 rounded-lg text-sm tracking-wider transition-colors text-center font-sans">
+                            カートに追加する
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs text-emerald-300/80 mt-8 font-sans">※本ページはプロモーション用の模擬ランディングページです。ご購入ボタンを押すとシミュレーションが始まります。</p>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 font-sans">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:flex md:justify-between md:items-center">
+            <div class="mb-4 md:mb-0">
+                <p class="text-white font-serif font-bold text-lg">石鎚黒茶の未来をつなぐ会</p>
+                <p class="text-xs text-gray-500 mt-1">愛媛県西条市（霊峰石鎚山の恵み、うちぬきの名水のまち）</p>
+            </div>
+            <div class="text-xs text-gray-500">
+                &copy; 2026 石鎚黒茶 Promotion. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- 簡易トースト通知用 -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-sans tracking-wide transition-all duration-300 translate-y-20 opacity-0 z-50"></div>
+
+    <script>
+        // コピーライト・ライティングコンテンツの管理（タスク2の2パターンに対応、西条農業高校の活動を反映）
+        const copyContent = {
+            traditional: {
+                heroBadge: "千年の時をこえ、伝統を未来へ",
+                heroTitle: "黄金の雫が紡ぐ、二つの発酵の奇跡。<br>山岳信仰の霊峰から届く、幻の黒。",
+                heroDesc: "愛媛・西条の自然が育み、人の手が守り、地元の高校生たちの情熱が未来へとつないだ「石鎚黒茶」。ひとくち飲めば、千年の風が通り抜けるような爽やかな酸味に出会います。",
+                introTitle: "世界でも稀な、二つの発酵に身をゆだねて。",
+                introText: "石鎚黒茶（いしづちくろちゃ）は、霊峰石鎚山のふもと、名水百選「うちぬき」が湧き出る愛媛県西条市で古くから愛されてきた日本茶です。世界的に見てもきわめて珍しい「二段階発酵」という伝統の職人技を経て、お茶の概念を優しく覆す、角のないまろやかな酸味と澄んだ黄金色の水色を生み出します。",
+                fermentTitle: "カビと乳酸菌が、静かに時間を重ねて。",
+                fermentDesc: "石鎚黒茶の美味しさは、自然界のちいさな命たちの調和から生まれます。",
+                storyTitle: "守り続けた唯一の農家から、西条農業高校の若き手へ。",
+                storyContent: `
+                    <p>かつて石鎚山のふもと、四国霊場を巡礼する遍路たちを癒やし、愛され続けてきた石鎚黒茶。しかし、時代の移り変わりとともに作り手は激減し、ついには「ただ一軒の農家」だけが技術を保持する、絶滅寸前の危機を迎えました。</p>
+                    <p>この危機に立ち上がったのが、地元である愛媛県立西条農業高等学校の生徒たちです。若い情熱と瑞々しいエネルギーを持って伝統の製造技術を体得・分析し、研究を重ねるとともに、新たなコラボ商品の開発や魅力発信に奔走しました。</p>
+                    <p class="font-bold text-amber-700 italic">「この、先人たちの歩みと奇跡の味わいを、私たちの世代で終わらせない。」</p>
+                    <p>地域の伝統保存会と、学びを未来へと還元する西条農業高校のバトン。今日、あなたが手にする一杯の黄金色には、伝統を愛し、歴史を必死に守り抜こうとする地域の人々と若い高校生たちの物語が、温かく息づいています。</p>
+                `,
+                buyTitle: "職人と若き手が紡ぐ、あなたの一杯へ。",
+                buyDesc: "一釜ずつ、一桶ずつ。石鎚の澄み切った大気と西条農業高校の生徒たちの探究心が育んだ、サステナブルで誇りあるお茶をお愉しみください。"
+            },
+            modern: {
+                heroBadge: "W発酵のクリーン・ウェルネス",
+                heroTitle: "毎日のからだに、すっきり、美しく。<br>W発酵のチカラでととのう、黒茶習慣。",
+                heroDesc: "愛媛の自然から生まれた、めずらしい「乳酸発酵」の日本茶。地元の西条農業高校生と伝統がタッグを組んでお届けする、カラダ想いのシトラス体験。",
+                introTitle: "新感覚の和風ハーブティーのように楽しむ。",
+                introText: "「これが本当に日本茶？」と、一口飲めば誰もがその爽快感に驚きます。石鎚黒茶は、現代の発酵・温活ライフスタイルに最高のフィット感を見せる最旬のウェルネス茶。心地よいすっきりとした風味が、カラダの内側からととのう時間をデザインしてくれます。",
+                fermentTitle: "贅沢な「Ｗ発酵」だから生まれる、シトラスの酸味。",
+                fermentDesc: "カビによる好気発酵 ＋ 乳酸菌による嫌気発酵。ダブルの発酵アプローチにより、お茶の栄養成分を最大限に引き出します。",
+                storyTitle: "絶滅のピンチから復活！高校生が仕掛ける伝統イノベーション",
+                storyContent: `
+                    <p>実は石鎚黒茶、ちょっと前まで製造農家が残り「たった1つ」になり、誰も知らない『幻のお茶』と化していました。そんな絶滅寸前だった名茶を救う鍵となったのが、地元・西条農業高校の生徒たち！</p>
+                    <p>「自分たちが暮らすまちの誇りを、もう一度全国へ届けたい！」とプロジェクトを立ち上げ、お茶づくりに参加。さらに、若い世代にも馴染みやすいようにと石鎚黒茶を用いたシフォンケーキやクッキーなどのコラボスイーツを開発、マルシェ等で大ヒットを記録しました。</p>
+                    <p class="font-bold text-emerald-700">伝統をエシカルで魅力的なカルチャーへアップデート。</p>
+                    <p>西条農業高校と地域の情熱的なコラボレーションは、今や地方創生のモデルケースとしても大注目。私たちが石鎚黒茶を飲むことは、頑張る地元の高校生たちの情熱を応援し、次のサステナブルな未来へ技術のバトンを渡す心地いい一歩なのです。</p>
+                `,
+                buyTitle: "サステナブルを、美味しくつづける。",
+                buyDesc: "からだに優しく、地域に誇りを。一杯の石鎚黒茶をあなたのライフスタイルに取り入れることは、伝統技能のバトンをつなぐ持続可能な選択です。"
+            }
+        };
+
+        // テーマ切り替え機能
+        function setTheme(theme) {
+            const body = document.getElementById('bodyNode');
+            const btnTrad = document.getElementById('btnTrad');
+            const btnModern = document.getElementById('btnModern');
+            const logoIcon = document.getElementById('logoIcon');
+
+            if (theme === 'traditional') {
+                body.className = 'theme-traditional bg-traditional-bg text-traditional-text font-sans theme-transition overflow-x-hidden';
+                
+                // ボタンのスタイル切り替え
+                btnTrad.className = 'px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 bg-white text-traditional-primary shadow-sm';
+                btnModern.className = 'px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 text-gray-500 hover:text-gray-900';
+                
+                // ボタン（メイン）のカラー切り替え
+                document.getElementById('heroBtnPrimary').className = 'px-8 py-4 rounded-full bg-traditional-primary hover:bg-traditional-dark text-white font-semibold shadow-lg transition-transform hover:-translate-y-1 inline-flex items-center justify-center space-x-2';
+                
+                logoIcon.innerText = "黒";
+                logoIcon.className = "w-10 h-10 rounded-full flex items-center justify-center border-2 border-traditional-primary text-traditional-primary font-serif text-lg font-bold theme-transition";
+                
+                // 各セクションのコンテンツ変更
+                updateContent('traditional');
+                showToast("ストーリー重視（和モダン伝統モード）に切り替えました");
+            } else {
+                body.className = 'theme-modern bg-modern-bg text-modern-text font-sans theme-transition overflow-x-hidden';
+                
+                // ボタンのスタイル切り替え
+                btnTrad.className = 'px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 text-gray-500 hover:text-gray-900';
+                btnModern.className = 'px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 flex items-center space-x-1 bg-white text-modern-primary shadow-sm';
+                
+                // ボタン（メイン）のカラー切り替え
+                document.getElementById('heroBtnPrimary').className = 'px-8 py-4 rounded-full bg-modern-primary hover:bg-modern-dark text-white font-semibold shadow-lg transition-transform hover:-translate-y-1 inline-flex items-center justify-center space-x-2';
+                
+                logoIcon.innerText = "W";
+                logoIcon.className = "w-10 h-10 rounded-full flex items-center justify-center border-2 border-modern-primary text-modern-primary font-sans text-lg font-bold theme-transition";
+                
+                // 各セクションのコンテンツ変更
+                updateContent('modern');
+                showToast("トレンド重視（クリーン＆ヘルシーモード）に切り替えました");
+            }
         }
 
-        body {
-            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-            line-height: 1.8;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            /* さりげない和風の格子模様をCSSで再現 */
-            background-image: linear-gradient(rgba(44, 76, 56, 0.02) 1px, transparent 1px),
-                              linear-gradient(90deg, rgba(44, 76, 56, 0.02) 1px, transparent 1px);
-            background-size: 20px 20px;
-            margin: 0;
-            padding: 40px 20px;
+        // DOMの中身を切り替える関数
+        function updateContent(mode) {
+            const data = copyContent[mode];
+            
+            document.getElementById('heroBadge').innerText = data.heroBadge;
+            document.getElementById('heroTitle').innerHTML = data.heroTitle;
+            document.getElementById('heroDesc').innerText = data.heroDesc;
+            
+            document.getElementById('introTitle').innerText = data.introTitle;
+            document.getElementById('introText').innerText = data.introText;
+            
+            document.getElementById('fermentTitle').innerText = data.fermentTitle;
+            document.getElementById('fermentDesc').innerText = data.fermentDesc;
+            
+            document.getElementById('storyTitle').innerText = data.storyTitle;
+            document.getElementById('storyContent').innerHTML = data.storyContent;
+            
+            document.getElementById('buyTitle').innerText = data.buyTitle;
+            document.getElementById('buyDesc').innerText = data.buyDesc;
+
+            // テーマごとのカラー変更微調整
+            const introDivider = document.getElementById('introDivider');
+            const fermentTag = document.getElementById('fermentTag');
+            const storySubtitle = document.getElementById('storySubtitle');
+            
+            if (mode === 'traditional') {
+                introDivider.className = "w-16 h-1 bg-traditional-accent mx-auto mb-10 transition-colors duration-500";
+                fermentTag.className = "text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-800";
+                storySubtitle.className = "text-xs font-semibold uppercase tracking-widest text-traditional-accent";
+            } else {
+                introDivider.className = "w-16 h-1 bg-modern-accent mx-auto mb-10 transition-colors duration-500";
+                fermentTag.className = "text-xs uppercase tracking-widest font-semibold px-3 py-1 rounded-full bg-green-100 text-green-800";
+                storySubtitle.className = "text-xs font-semibold uppercase tracking-widest text-modern-primary";
+            }
         }
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px;
-            background-color: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
-            border-top: 6px solid var(--primary-color);
+        // トースト通知の表示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.className = toast.className.replace('translate-y-20 opacity-0', '-translate-y-5 opacity-100');
+            setTimeout(() => {
+                toast.className = toast.className.replace('-translate-y-5 opacity-100', 'translate-y-20 opacity-0');
+            }, 3000);
         }
 
-        h1 {
-            color: var(--primary-color);
-            font-size: 2rem;
-            text-align: center;
-            margin-bottom: 30px;
-            letter-spacing: 0.1em;
-            position: relative;
-            padding-bottom: 15px;
+        // 模擬購入のアクション
+        function simulatePurchase() {
+            showToast("🛒 カートに「石鎚黒茶（パック）」を追加しました！（デモ動作）");
         }
 
-        h1::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 60px;
-            height: 2px;
-            background-color: var(--accent-color);
-        }
+        // 初期ロード時に伝統的テーマを適用
+        window.onload = function() {
+            setTheme('traditional');
+        };
 
-        h2 {
-            color: var(--primary-color);
-            font-size: 1.4rem;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 12px;
-            letter-spacing: 0.05em;
-        }
-
-        .intro-text {
-            font-size: 1.05rem;
-            margin-bottom: 30px;
-            text-align: justify;
-        }
-
-        /* 画像のレスポンシブ＆おしゃれな演出 */
-        .tea-image {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 30px auto;
-            border-radius: 6px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-        }
+        /* ==========================================
+           Gemini API 連携 (AIお茶コンシェルジュ)
+           ========================================== */
         
-        .tea-image:hover {
-            transform: scale(1.02);
+        const apiKey = ""; // ランタイムで自動解決されるため空文字に設定
+        const systemPrompt = `
+        あなたは愛媛県西条市で復活を遂げた「石鎚黒茶」の専門AIコンシェルジュです。
+        石鎚黒茶は「二段階発酵（カビと乳酸菌）」で作られる、他にはないスッキリした心地よい酸味と黄金色が特徴のお茶です。
+        
+        以下のトーンを守り、親しみやすくプロフェッショナルに対応してください：
+        - 日本語で回答。
+        - ユーザーのライフスタイル、お菓子の好みに合わせたペアリング、今日の体調（胃もたれ、疲労、リフレッシュしたい等）に合わせた淹れ方の提案。
+        - 伝統の復活ストーリーや、西条市の美しい水「うちぬき」についても触れながら、お茶の淹れ方（温・冷）を具体的に提案します。
+        - 特に「愛媛県立西条農業高等学校」の生徒たちの素晴らしい活動（伝統製法の承継、お茶を用いたクッキーなどのスイーツ開発、情報発信など）についても知識を持ち、必要に応じて誇りを持って紹介してください。
+        - 1回あたり200文字〜300文字程度の、簡潔で魅力的な文章で回答。
+        `;
+
+        // チャットログの保持
+        let conversationHistory = [];
+
+        async function sendMessage() {
+            const inputField = document.getElementById('chatInput');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            // ユーザーメッセージを追加
+            appendMessage(userText, 'user');
+            inputField.value = '';
+
+            // ローディングメッセージを追加
+            const loadingId = appendLoadingMessage();
+
+            // APIリクエストの実行 (指数バックオフ搭載)
+            try {
+                const aiResponse = await callGeminiAPIWithRetry(userText);
+                removeLoadingMessage(loadingId);
+                appendMessage(aiResponse, 'ai');
+            } catch (error) {
+                removeLoadingMessage(loadingId);
+                document.getElementById('chatError').innerText = "接続が混み合っているか、一時的にエラーが発生しました。時間をおいて再度お試しください。";
+                document.getElementById('chatError').classList.remove('hidden');
+                console.error("Gemini API Error: ", error);
+            }
         }
 
-        /* リストの装飾 */
-        ul {
-            background-color: #fdfcf7;
-            border: 1px solid #eaddca;
-            padding: 25
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendSuggest(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        function appendMessage(text, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = "flex items-start space-x-3 fade-in";
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="flex items-start space-x-3 justify-end w-full">
+                        <div class="bg-emerald-50 p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] text-sm text-gray-800 leading-relaxed font-sans border border-emerald-100">
+                            ${escapeHTML(text)}
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center text-xs flex-shrink-0">私</div>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center text-xs flex-shrink-0">茶</div>
+                    <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] text-sm text-gray-800 leading-relaxed font-sans border border-gray-100">
+                        ${markedSimple(text)}
+                    </div>
+                `;
+            }
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function appendLoadingMessage() {
+            const chatMessages = document.getElementById('chatMessages');
+            const loadingId = 'loading-' + Date.now();
+            const messageDiv = document.createElement('div');
+            messageDiv.id = loadingId;
+            messageDiv.className = "flex items-start space-x-3";
+            messageDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-emerald-800 text-white flex items-center justify-center text-xs flex-shrink-0">茶</div>
+                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] text-sm text-gray-500 leading-relaxed font-sans flex items-center space-x-2 border border-gray-100">
+                    <span class="inline-block w-2 h-2 bg-emerald-700 rounded-full animate-bounce"></span>
+                    <span class="inline-block w-2 h-2 bg-emerald-700 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
+                    <span class="inline-block w-2 h-2 bg-emerald-700 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
+                    <span class="ml-2 text-xs">あなたにぴったりのお茶を考案中...</span>
+                </div>
+            `;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return loadingId;
+        }
+
+        function removeLoadingMessage(id) {
+            const element = document.getElementById(id);
+            if (element) element.remove();
+        }
+
+        // HTMLのエスケープ
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+
+        // 簡易Markdown/改行パーサー
+        function markedSimple(text) {
+            let processed = escapeHTML(text);
+            // 改行をbrに
+            processed = processed.replace(/\n/g, '<br>');
+            // 箇条書きを綺麗に整形
+            processed = processed.replace(/^- (.*)$/g, '• $1');
+            return processed;
+        }
+
+        // 指数バックオフ付きのGemini API呼び出し
+        async function callGeminiAPIWithRetry(userQuery, retries = 5, delay = 1000) {
+            document.getElementById('chatError').classList.add('hidden');
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            // 履歴にユーザーインプットを追加
+            conversationHistory.push({ role: 'user', parts: [{ text: userQuery }] });
+
+            // ペイロード構成
+            const payload = {
+                contents: conversationHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 || (response.status >= 500 && response.status < 600)) {
+                        // リトライ可能なエラー
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // 指数バックオフ
+                        continue;
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "申し訳ございません。お茶をおいしく淹れるお答えを準備することができませんでした。";
+                    
+                    // 履歴にAIの解答を追加してコンテキスト維持
+                    conversationHistory.push({ role: 'model', parts: [{ text: aiText }] });
+                    return aiText;
+
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
